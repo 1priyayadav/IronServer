@@ -1,5 +1,5 @@
 # Start with an official lightweight Linux image pre-compiled with Alpine GCC
-FROM gcc:13-alpine
+FROM alpine:latest
 
 # Install the GNU Make tool inside the container
 RUN apk add --no-cache make g++
@@ -22,3 +22,4 @@ EXPOSE 8080
 
 # Command to run the application when the container starts
 CMD ["./server", "8080"]
+
