@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - C++ Server</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="nav-brand">IronServer</span>
+            <div class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/about.html" class="active">About</a>
+                <a href="https://github.com/1priyayadav/IronServer" target="_blank" class="github-link">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Logo -->
+        <img src="/logo.png" alt="Server Logo" class="logo">
+
+        <h1 class="gradient-text">About This Project</h1>
+        <p class="subtitle">A true dive into Systems Engineering.</p>
+
+        <div class="about-content">
+            <h2>Why C++?</h2>
+            <p>
+                In an era dominated by high-level frameworks like Node.js, Spring Boot, and Django, the fundamentals of
+                the Internet can easily feel like "magic".
+                This project was built from scratch in C++ to strip away the abstractions and demonstrate a profound
+                understanding of low-level networking, concurrency control, and POSIX system calls.
+            </p>
+
+            <h2>Architecture Overview</h2>
+            <div class="code-block">
+                Client Request
+                ↓
+                Accept() Thread
+                ↓
+                [ Mutex / Condition Variable Protected Queue ]
+                ↓ ↓ ↓ ↓
+                Thread Pool (Worker Threads)
+            </div>
+
+            <p>
+                Instead of the naive approach of spawning a new thread per request (which easily leads to resource
+                exhaustion and crashes),
+                this server utilizes the **Producer-Consumer** pattern. A configurable pool of threads sits idle,
+                waiting on a `std::condition_variable` to wake them up when new socket file descriptors are pushed to
+                the work queue.
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <p>Built by <span class="signature-gradient">Priya Yadav</span>.</p>
+    </footer>
+</body>
+
+</html>

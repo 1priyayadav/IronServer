@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multithreaded C++ Server</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="nav-brand">IronServer</span>
+            <div class="nav-links">
+                <a href="/index.html" class="active">Home</a>
+                <a href="/about.html">About</a>
+                <a href="https://github.com/1priyayadav/IronServer" target="_blank" class="github-link">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Logo -->
+        <img src="/logo.png" alt="Server Logo" class="logo">
+
+        <h1 class="gradient-text">High-Performance C++ Server</h1>
+        <p class="subtitle">A custom-built, lightweight HTTP web server leveraging native POSIX sockets and
+            multithreading.</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                </div>
+                <h3>Thread Pool Architecture</h3>
+                <p>Efficiently handles concurrent connections using a synchronized Producer-Consumer Request Queue.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <h3>Security Hardened</h3>
+                <p>Built-in middleware protecting against directory traversal attacks with real-time HTTP 400 rejection.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </div>
+                <h3>Static File Serving</h3>
+                <p>Native parsing and routing of HTML, CSS, JavaScript, and Image MIME types directly to the client.</p>
+            </div>
+            <div class="feature-card" style="border-bottom-color: var(--accent-blue);">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                        <line x1="12" y1="2" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                <h3>Graceful Shutdown</h3>
+                <p>Intercepts OS-level SIGINT signals to safely halt thread execution without memory leaks.</p>
+            </div>
+        </div>
+
+        <div class="action-section">
+            <button id="testBtn" class="primary-btn">
+                <span>Test Server Health</span>
+                <div class="btn-glow"></div>
+            </button>
+            <div id="statusContainer" class="status-hidden">
+                <div class="status-indicator"></div>
+                <p id="statusMsg"></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Built by <span class="signature-gradient">Priya Yadav</span>.</p>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+
+</html>
